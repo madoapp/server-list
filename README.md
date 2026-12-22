@@ -38,7 +38,7 @@ You'll need OpenSSL 3. On macOS, run `brew install openssl@3`, then use
 `$(brew --prefix openssl@3)/bin/openssl` instead of `openssl` in the last command.
 
 ```sh
-curl -sO https://madoapp.github.io/server-list/list
+curl -sO https://servers.getmado.app/list
 
 cat > mado.pem <<END
 -----BEGIN PUBLIC KEY-----
