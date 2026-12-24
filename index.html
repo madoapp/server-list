@@ -1,76 +1,190 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="older">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; font-src data:">
 <title>Mado's server list</title>
 <meta name="description" content="One file tells Mado where its server is.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20256%20256%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Ctitle%3EMado%3C/title%3E%3Cg%20transform%3D%22translate%28-32.51%20-36.38%29%20scale%281.254%29%22%3E%3Ctitle%20id%3D%22t%22%3EMado%20symbol%20small%2C%20Arrival%3C/title%3E%0A%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M52%2C96%20H82%20V128%20A36%2C36%200%200%200%20118%2C164%20H170%20V190%20A22%2C22%200%200%201%20148%2C212%20H52%20A22%2C22%200%200%201%2030%2C190%20V118%20A22%2C22%200%200%201%2052%2C96%20Z%22/%3E%0A%3Cpath%20fill%3D%22%23111111%22%20d%3D%22M100%2C83.58%20L226%2C42%20V128%20A18%2C18%200%200%201%20208%2C146%20H118%20A18%2C18%200%200%201%20100%2C128%20Z%22/%3E%0A%3C/g%3E%3C/svg%3E">
 <style>
-:root { color-scheme: light dark; --wall: #F4F0E8; --ink: #141417; --quiet: #5F5B53; --lit: #E5603A; --unlit: #E3DCCD }
-@media (prefers-color-scheme: dark) { :root { --wall: #141417; --ink: #F4F0E8; --quiet: #A6A29A; --lit: #FF7A4D; --unlit: #26262B } }
+/* Instrument Sans, with only the letters this page uses. Copyright 2022 The Instrument Sans Project Authors
+   (https://github.com/Instrument/instrument-sans), SIL Open Font License 1.1: see font-license.txt */
+@font-face { font-family: "Instrument Sans"; src: url(data:font/woff2;base64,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) format("woff2"); font-weight: 400 700 }
+
+:root { color-scheme: light dark; --desk: #E4E5EA; --wall: #FFFFFF; --button: #F3F3F6; --on: #DCDCE1; --line: #D2D3D9; --ink: #1A1A1E; --quiet: #4B4B54; --lit: #E5603A; --unlit: #E9E9ED;
+  --hover: #1212180B; --press: #12121817; --fill: #1A1A1E; --fill-hover: #35353A; --fill-press: #5E5E62; --on-fill: #FFFFFF;
+  --inside: #FFFFFF00; --shadow: 0 0 0 .5px #12121847, 0 2px 5px #12121817, 0 20px 48px -8px #12121840 }
+@media (prefers-color-scheme: dark) { :root { --desk: #141417; --wall: #2A2A2F; --button: #212125; --on: #45454D; --line: #3E3E46; --ink: #F5F5F7; --quiet: #C6C6CE; --unlit: #3B3B42;
+  --hover: #FFFFFF0F; --press: #FFFFFF1C; --fill: #F5F5F7; --fill-hover: #E6E6E8; --fill-press: #D3D3D5; --on-fill: #141417;
+  --inside: #FFFFFF36; --shadow: 0 0 0 .5px #000000B3, 0 2px 6px #0000004D, 0 22px 56px -8px #0000008F } }
 * { box-sizing: border-box; margin: 0 }
-body { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(2rem, 6vh, 4.5rem); max-width: 90rem; margin: auto; padding: clamp(1.5rem, 5vw, 4rem);
-  background: var(--wall); color: var(--ink); font: 1.125rem/1.5 system-ui, -apple-system, sans-serif }
+
+/* The page is one Mado window */
+body { --edge: clamp(12px, 2.2vw, 32px); --side: clamp(1.25rem, 2.8vw, 2.5rem); --rise: clamp(1.1rem, 2vw, 1.75rem); min-height: 100svh; display: flex; padding: var(--edge); background: var(--desk); color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif; word-spacing: .05em; -webkit-text-size-adjust: 100%; text-size-adjust: 100% }
+.window { position: relative; flex: 1; max-width: 96rem; min-height: min(calc(100svh - 2 * var(--edge)), 60rem); margin: auto; display: grid; grid-template: 1fr auto 4.5rem / 1fr 13.5rem; gap: 1px;
+  background: var(--line); border-radius: 20px; overflow: hidden; overflow: clip; box-shadow: var(--shadow) }
+.window::after { content: ""; position: absolute; inset: 0; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--inside); pointer-events: none }
+
+.wall { grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: var(--side); background: var(--wall) }
 .logo { display: block; width: 8.5rem; margin-left: -.35rem; fill: currentColor }
-.building { display: grid; grid-template-columns: repeat(32, 1fr); gap: clamp(.45rem, 1.05vw, 1rem) clamp(.3rem, .8vw, .75rem) }
+.building { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: clamp(.4rem, 1vw, .95rem) clamp(.3rem, .8vw, .75rem); margin: auto 0 }
 .building i { aspect-ratio: 126 / 104; background: var(--unlit); -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20126%20104%22%3E%3Cpath%20d%3D%22M0%2C41.58%20L126%2C0%20V86%20A18%2C18%200%200%201%20108%2C104%20H18%20A18%2C18%200%200%201%200%2C86%20Z%22/%3E%3C/svg%3E") center / 100% 100%; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20126%20104%22%3E%3Cpath%20d%3D%22M0%2C41.58%20L126%2C0%20V86%20A18%2C18%200%200%201%20108%2C104%20H18%20A18%2C18%200%200%201%200%2C86%20Z%22/%3E%3C/svg%3E") center / 100% 100% }
-.building .on { background: var(--lit); transition: background-color .5s ease-out var(--d) }
-.waiting .on { background: var(--unlit); transition: none }
-h1 { font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.08; font-weight: 700; letter-spacing: -.02em; max-width: 17ch; text-wrap: balance }
-#result { margin-top: 1.25rem; max-width: 38rem; min-height: 3em; color: var(--quiet); overflow-wrap: anywhere }
-#result strong { display: block; color: var(--ink); font-weight: 600 }
-nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; margin-top: 1.25rem }
-a, button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-color: var(--lit); text-decoration-thickness: 2px; text-underline-offset: .25em }
-#how { max-width: 38rem; margin-top: 1.5rem; color: var(--quiet) }
-#how p + p { margin-top: .75rem }
-:is(a, button):focus-visible { outline: 3px solid var(--lit); outline-offset: 4px; border-radius: 4px }
-@media (max-width: 30rem) { .building { grid-template-columns: repeat(16, 1fr); gap: .6rem .5rem } }
-@media (prefers-reduced-motion: reduce) { .building .on { transition: none } }
+.real .on { background: var(--lit); transition: background-color .5s ease-out var(--d) }
+
+.words { display: flex; flex-direction: column; gap: .7rem; padding: var(--rise) var(--side); background: var(--wall) }
+h1 { max-width: 17ch; margin-top: -.12em; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.1; font-weight: 560; letter-spacing: -.022em; word-spacing: 0; text-wrap: balance }
+.how { display: grid; grid-template-columns: 1.45fr 1fr; gap: 2.5rem; max-width: 66rem; font-size: 1.125rem; line-height: 1.7rem; text-wrap: pretty }
+.small { font-size: 1.0625rem; line-height: 1.5rem; color: var(--quiet); text-wrap: balance }
+.small > * { display: block }
+.small strong { display: flex; gap: .45rem; font-weight: 560; color: var(--ink) }
+.small .ic { margin-top: .15rem }
+.real .small span { padding-left: 1.65rem }
+.checking .small { min-height: 3rem } /* as tall as the result, so nothing jumps */
+@media (max-width: 26rem) { .checking .small { min-height: 6rem } }
+
+/* The headline and the explanation take turns */
+.swap { display: grid }
+.swap > * { grid-area: 1 / 1; transition: opacity .14s ease-out .07s, visibility 0s }
+.words:not(.open) .how, .open h1 { opacity: 0; visibility: hidden; transition: opacity .07s, visibility 0s .07s }
+@media (max-width: 64rem) { .words:not(.open) .how, .open h1 { display: none } }
+
+.pane { position: relative; display: flex; align-items: center; justify-content: center; gap: .6rem; border: 0; background: var(--button); color: var(--quiet); font: inherit; font-size: 1.0625rem; font-weight: 560;
+  text-decoration: none; cursor: pointer; transition: background-color .1s, color .1s }
+.go { flex-direction: column; justify-content: flex-start; gap: 1rem; padding-top: var(--rise); background: var(--fill); color: var(--on-fill); line-height: 1.5rem }
+.ic { flex: none; width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-miterlimit: 8 }
+.go .ic { width: 3.4rem; height: 3.4rem; margin: auto 0 calc(var(--rise) + 1.1rem); stroke-width: 1.35 }
+.bar { grid-column: 1 / -1 }
+@media (hover: hover) {
+  .bar:hover { color: var(--ink); background: linear-gradient(var(--hover), var(--hover)) var(--button) }
+  .go:hover { background: var(--fill-hover) }
+}
+.bar:active { color: var(--ink); background: linear-gradient(var(--press), var(--press)) var(--button) }
+.bar[aria-expanded=true] { color: var(--ink); background: var(--on) }
+.go:active { background: var(--fill-press) }
+.pane:focus-visible { outline: none }
+.pane:focus-visible::after { content: ""; position: absolute; inset: 3px; border: 2px solid }
+.bar:focus-visible::after { border-radius: 0 0 17px 17px }
+
+@media (max-width: 46rem) {
+  .window { grid-template: 1fr auto 4rem 4rem / 1fr }
+  .building { grid-template-columns: repeat(16, minmax(0, 1fr)); gap: .6rem .5rem }
+  .how { grid-template-columns: 1fr; gap: .75rem; font-size: 1.0625rem; line-height: 1.6rem }
+  .go { flex-direction: row; justify-content: center; gap: .6rem; padding: 0 }
+  .go .ic { width: 1.2rem; height: 1.2rem; margin: 0; stroke-width: 1.5 }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+.still * { transition: none !important }
+.after { position: absolute }
+</style>
+<style id="wide" media="(min-width: 75.01rem)">
+/* Wide windows. Normally the check is on the right with the date under it. When How It Works opens, the check
+   slides left and the date moves up to the same line, so the explanation gets the whole width.
+   The script switches this off when the check doesn't fit next to the headline, for example with enlarged text */
+.words { display: grid }
+.words > * { grid-area: 1 / 1 }
+.words h1 { font-size: clamp(2rem, 4.2vw, 3.75rem); transition: opacity .17s ease-out .28s, visibility 0s }
+.words.open h1 { transition: opacity .1s ease-out, visibility 0s .1s }
+.how { padding-top: 2.2rem }
+.words.open .how { transition: visibility 0s }
+.words:not(.open) .how { opacity: 1; transition: visibility 0s .08s }
+.how p { transition: opacity .2s ease-out .12s }
+.how p + p { transition-delay: .29s }
+.words:not(.open) .how p { opacity: 0; transition: opacity .08s ease-out }
+.small { justify-self: end; align-self: start; display: grid; justify-items: start; white-space: nowrap }
+.small > :first-child { transition: transform .45s cubic-bezier(.65, 0, .35, 1) }
+.small > * + * { transition: transform .24s cubic-bezier(.33, 1, .68, 1) .07s }
+.open .small > :first-child { transform: translateX(var(--left)) }
+.open .small > * + * { transform: translate(var(--right), -1.5rem); transition-delay: .2s }
+/* A long text needs longer to get past the others, so they wait for it */
+.tight.open .how p { transition-delay: .29s }
+.tight:not(.open) h1 { transition-delay: .36s, 0s }
+/* This sentence is too long to fit next to the headline here, so it takes two lines */
+@media (max-width: 80rem) { .older .small span span { display: block } .older .how { padding-top: 3.7rem } }
 </style>
 </head>
 <body>
+<main class="window">
+<div class="wall">
 <svg class="logo" viewBox="0 0 712.42 256" role="img" aria-label="Mado"><path d="M52,96 H90 V128 A28,28 0 0 0 118,156 H170 V190 A22,22 0 0 1 148,212 H52 A22,22 0 0 1 30,190 V118 A22,22 0 0 1 52,96 Z"/>
 <path d="M100,83.58 L226,42 V128 A18,18 0 0 1 208,146 H118 A18,18 0 0 1 100,128 Z"/>
 <g transform="translate(268 77.03) scale(0.9) translate(-4.59 -53.03)"><path fill-rule="evenodd" d="M391.5 53.03L373.5 58.97L373.5 110.2Q366.63 104.13 358.01 100.72Q348.61 97 338.5 97Q328.39 97 318.99 100.72Q308.78 104.76 301.02 112.52Q293.26 120.28 289.22 130.49Q285.5 139.89 285.5 150Q285.5 160.11 289.22 169.51Q293.26 179.72 301.02 187.48Q308.78 195.24 318.99 199.28Q328.39 203 338.5 203Q348.61 203 358.01 199.28Q366.63 195.87 373.5 189.8L373.5 200L391.5 200L391.5 53.03ZM178.22 130.49Q174.5 139.89 174.5 150Q174.5 160.11 178.22 169.51Q182.26 179.71 190.02 187.48Q197.79 195.24 207.99 199.28Q217.39 203 227.5 203Q237.61 203 247.01 199.28Q255.63 195.87 262.5 189.8L262.5 200L280.5 200L280.5 97.03L262.5 102.97L262.5 110.2Q255.63 104.13 247.01 100.72Q237.61 97 227.5 97Q217.39 97 207.99 100.72Q197.79 104.76 190.02 112.52Q182.26 120.28 178.22 130.49ZM396 115.81Q397.43 114.11 399.02 112.52Q406.79 104.76 416.99 100.72Q426.39 97 436.5 97Q446.61 97 456.01 100.72Q466.21 104.76 473.98 112.52Q481.74 120.29 485.78 130.49Q489.5 139.89 489.5 150Q489.5 160.11 485.78 169.51Q481.74 179.71 473.98 187.48Q466.21 195.24 456.01 199.28Q446.61 203 436.5 203Q426.39 203 416.99 199.28Q406.79 195.24 399.02 187.48Q397.43 185.89 396 184.19L396 115.81ZM171.57 181.74L178.17 179.56Q181.77 185.59 186.84 190.66Q188.78 192.6 190.86 194.32L177.21 198.84Q172.28 200.47 167.12 199.82Q161.29 199.08 156.53 195.64Q151.77 192.2 149.24 186.89Q147 182.2 147 177L147 147Q147 131.25 142.25 123.88Q140.35 120.94 137.67 119.53Q134.76 118 130.48 118Q125.46 118 121.7 120.46Q117.59 123.16 114.51 128.96Q107 143.15 107 172L107 200L89 200L89 147Q89 131.25 84.25 123.88Q82.35 120.94 79.67 119.53Q76.76 118 72.48 118Q67.46 118 63.7 120.46Q59.59 123.16 56.51 128.96Q49 143.15 49 172L49 200L31 200L31 132Q31 123.97 29.02 120.37Q28.87 120.1 28.75 119.92Q27.87 120.34 26.82 121.35Q23.62 124.41 21.41 130.2L4.59 123.8Q8.24 114.21 14.37 108.34Q21.63 101.4 29.89 101.76Q34.7 101.97 38.7 104.75Q42.38 107.3 44.79 111.7Q45.16 112.36 45.49 113.05Q49.2 108.45 53.83 105.41Q62.09 100 72.48 100Q81.2 100 88.04 103.59Q94.91 107.2 99.37 114.12Q100.16 115.35 100.87 116.67Q105.48 109.57 111.83 105.41Q120.09 100 130.48 100Q139.2 100 146.04 103.59Q152.91 107.2 157.37 114.12Q165 125.95 165 147L165 177Q165 179.55 167.07 181.05Q169.14 182.55 171.57 181.74ZM260.04 137.12Q262.5 143.32 262.5 150Q262.5 156.68 260.04 162.88Q257.37 169.62 252.25 174.75Q247.12 179.87 240.38 182.54Q234.18 185 227.5 185Q220.82 185 214.62 182.54Q207.88 179.87 202.75 174.75Q197.63 169.62 194.96 162.88Q192.5 156.68 192.5 150Q192.5 143.32 194.96 137.12Q197.63 130.38 202.75 125.25Q207.88 120.13 214.62 117.46Q220.82 115 227.5 115Q234.18 115 240.38 117.46Q247.12 120.13 252.25 125.25Q257.37 130.38 260.04 137.12ZM373.5 150Q373.5 143.32 371.04 137.12Q368.37 130.38 363.25 125.25Q358.12 120.13 351.38 117.46Q345.18 115 338.5 115Q331.82 115 325.62 117.46Q318.88 120.13 313.75 125.25Q308.63 130.38 305.96 137.12Q303.5 143.32 303.5 150Q303.5 156.68 305.96 162.88Q308.63 169.62 313.75 174.75Q318.88 179.87 325.62 182.54Q331.82 185 338.5 185Q345.18 185 351.38 182.54Q358.12 179.87 363.25 174.75Q368.37 169.62 371.04 162.88Q373.5 156.68 373.5 150ZM403.96 162.88Q401.5 156.68 401.5 150Q401.5 143.32 403.96 137.12Q406.63 130.38 411.75 125.25Q416.88 120.13 423.62 117.46Q429.82 115 436.5 115Q443.18 115 449.38 117.46Q456.12 120.13 461.25 125.25Q466.37 130.38 469.04 137.12Q471.5 143.32 471.5 150Q471.5 156.68 469.04 162.88Q466.37 169.62 461.25 174.75Q456.12 179.87 449.38 182.54Q443.18 185 436.5 185Q429.82 185 423.62 182.54Q416.88 179.87 411.75 174.75Q406.63 169.62 403.96 162.88Z"/></g></svg>
 <div class="building" role="img" aria-label="A building with 256 windows, one for each bit of Mado's public key. A lit window is 1 and a dark window is 0."><i></i><i class="on" style="--d:2.08s"></i><i class="on" style="--d:0.09s"></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:1.44s"></i><i></i><i class="on" style="--d:1.65s"></i><i class="on" style="--d:1.12s"></i><i></i><i class="on" style="--d:1.73s"></i><i></i><i class="on" style="--d:1.50s"></i><i class="on" style="--d:1.94s"></i><i></i><i class="on" style="--d:2.05s"></i><i></i><i class="on" style="--d:1.10s"></i><i></i><i></i><i></i><i></i><i class="on" style="--d:0.99s"></i><i class="on" style="--d:1.00s"></i><i></i><i class="on" style="--d:1.55s"></i><i></i><i class="on" style="--d:0.20s"></i><i></i><i></i><i></i><i></i><i class="on" style="--d:2.02s"></i><i></i><i></i><i></i><i class="on" style="--d:2.12s"></i><i></i><i class="on" style="--d:0.55s"></i><i></i><i></i><i class="on" style="--d:0.65s"></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:1.22s"></i><i class="on" style="--d:1.97s"></i><i class="on" style="--d:0.28s"></i><i></i><i class="on" style="--d:1.03s"></i><i class="on" style="--d:1.16s"></i><i class="on" style="--d:0.45s"></i><i></i><i></i><i></i><i></i><i class="on" style="--d:1.24s"></i><i></i><i class="on" style="--d:1.80s"></i><i class="on" style="--d:0.26s"></i><i></i><i></i><i class="on" style="--d:1.19s"></i><i class="on" style="--d:1.89s"></i><i class="on" style="--d:1.44s"></i><i class="on" style="--d:1.87s"></i><i></i><i class="on" style="--d:1.99s"></i><i class="on" style="--d:1.93s"></i><i class="on" style="--d:0.00s"></i><i class="on" style="--d:1.67s"></i><i></i><i></i><i></i><i class="on" style="--d:2.05s"></i><i class="on" style="--d:0.29s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:2.10s"></i><i class="on" style="--d:0.41s"></i><i class="on" style="--d:0.75s"></i><i class="on" style="--d:0.97s"></i><i></i><i></i><i class="on" style="--d:2.02s"></i><i class="on" style="--d:0.37s"></i><i class="on" style="--d:1.07s"></i><i></i><i class="on" style="--d:1.05s"></i><i class="on" style="--d:0.47s"></i><i></i><i class="on" style="--d:1.10s"></i><i class="on" style="--d:1.38s"></i><i></i><i></i><i></i><i class="on" style="--d:1.44s"></i><i class="on" style="--d:1.23s"></i><i class="on" style="--d:1.67s"></i><i class="on" style="--d:1.96s"></i><i></i><i class="on" style="--d:0.32s"></i><i class="on" style="--d:0.83s"></i><i></i><i></i><i class="on" style="--d:1.71s"></i><i class="on" style="--d:1.00s"></i><i class="on" style="--d:0.71s"></i><i class="on" style="--d:0.72s"></i><i class="on" style="--d:1.57s"></i><i class="on" style="--d:1.27s"></i><i class="on" style="--d:1.79s"></i><i class="on" style="--d:2.12s"></i><i class="on" style="--d:0.15s"></i><i class="on" style="--d:0.81s"></i><i></i><i></i><i class="on" style="--d:1.74s"></i><i></i><i class="on" style="--d:1.99s"></i><i></i><i></i><i></i><i></i><i class="on" style="--d:0.55s"></i><i class="on" style="--d:0.02s"></i><i></i><i class="on" style="--d:0.63s"></i><i></i><i class="on" style="--d:0.40s"></i><i></i><i class="on" style="--d:1.13s"></i><i></i><i class="on" style="--d:1.69s"></i><i></i><i></i><i class="on" style="--d:0.76s"></i><i></i><i class="on" style="--d:0.17s"></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:1.30s"></i><i></i><i></i><i class="on" style="--d:0.15s"></i><i></i><i></i><i class="on" style="--d:1.62s"></i><i></i><i class="on" style="--d:1.60s"></i><i class="on" style="--d:1.02s"></i><i class="on" style="--d:1.71s"></i><i></i><i></i><i class="on" style="--d:1.39s"></i><i class="on" style="--d:1.75s"></i><i></i><i class="on" style="--d:1.99s"></i><i></i><i class="on" style="--d:0.02s"></i><i class="on" style="--d:0.31s"></i><i></i><i class="on" style="--d:0.87s"></i><i class="on" style="--d:1.38s"></i><i class="on" style="--d:0.14s"></i><i></i><i class="on" style="--d:0.06s"></i><i class="on" style="--d:1.55s"></i><i class="on" style="--d:1.26s"></i><i></i><i class="on" style="--d:2.12s"></i><i class="on" style="--d:1.82s"></i><i></i><i class="on" style="--d:0.47s"></i><i class="on" style="--d:0.70s"></i><i class="on" style="--d:1.36s"></i><i></i><i class="on" style="--d:1.74s"></i><i class="on" style="--d:0.09s"></i><i></i><i class="on" style="--d:0.34s"></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:0.57s"></i><i class="on" style="--d:0.93s"></i><i></i><i class="on" style="--d:1.17s"></i><i></i><i class="on" style="--d:1.39s"></i><i class="on" style="--d:1.68s"></i><i></i><i class="on" style="--d:0.04s"></i><i></i><i class="on" style="--d:1.51s"></i><i class="on" style="--d:1.31s"></i><i></i><i></i><i></i><i></i><i class="on" style="--d:1.30s"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--d:0.92s"></i><i class="on" style="--d:1.47s"></i><i class="on" style="--d:2.17s"></i><i class="on" style="--d:1.72s"></i><i></i><i class="on" style="--d:1.57s"></i><i class="on" style="--d:0.06s"></i><i></i><i class="on" style="--d:0.28s"></i><i class="on" style="--d:1.94s"></i><i></i><i></i><i class="on" style="--d:0.34s"></i><i></i><i></i><i></i><i class="on" style="--d:0.67s"></i><i class="on" style="--d:1.42s"></i><i></i><i class="on" style="--d:0.69s"></i><i></i><i class="on" style="--d:0.61s"></i><i></i><i class="on" style="--d:1.81s"></i><i class="on" style="--d:1.82s"></i><i class="on" style="--d:0.47s"></i><i></i><i></i><i></i><i class="on" style="--d:1.25s"></i></div>
-<main>
+</div>
+<div class="words">
+<div class="swap">
 <h1>One file tells Mado where its server is.</h1>
-<p id="result" role="status">It's signed with a key that's kept offline, so it can't be faked.</p>
-<nav><button type="button" aria-expanded="false" aria-controls="how">How it works</button><a href="list" download>Download the list</a></nav>
-<div id="how" hidden>
+<div class="how" id="how">
 <p>If the server ever moves, a new list goes up here and Mado finds its way by itself. Every list is signed with a key that's kept offline. Mado ignores a list if even one character has changed.</p>
 <p>The windows are the public key Mado checks it with, one for each bit. A lit window is 1 and a dark window is 0.</p>
 </div>
+</div>
+<p class="small" role="status"><span>It's signed with a key that's kept offline, <span>so it can't be faked.</span></span></p>
+</div>
+<a class="pane go" href="list" download>Download the List<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v8.6M4.2 6.7L8 10.5l3.8-3.8M2.4 13.7h11.2"/></svg></a>
+<button type="button" class="pane bar" aria-expanded="false" aria-controls="how"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.9" cy="8" r="3.1"/><path d="M8 8h6.4M11 8v2.9M13.65 8v2.2"/></svg>How It Works</button>
+<div class="after" aria-owns="how"></div> <!-- for screen readers, the explanation follows the button -->
 </main>
+<template><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.8 8.4l3.5 3.5 7-7.4"/></svg></template>
 <script>
-const how = document.querySelector("button");
-how.onclick = () => how.setAttribute("aria-expanded", !(document.getElementById("how").hidden = !document.getElementById("how").hidden));
+const page = document.documentElement, words = document.querySelector(".words"), swap = document.querySelector(".swap"), line = document.querySelector(".small"), how = document.querySelector("button");
+how.onclick = () => {
+  const top = how.getBoundingClientRect().top;
+  how.setAttribute("aria-expanded", words.classList.toggle("open"));
+  scrollBy(0, Math.round(how.getBoundingClientRect().top - top)); // the button stays under the finger
+};
 
-// Checks the list the way Mado does. The lights come on if it's signed with Mado's key.
+// Whether the check fits next to the headline, and where the texts go when How It Works opens: the first to the left
+// edge, the second to the right edge. If something changes meanwhile, everything is at its new place at once.
+const wide = document.getElementById("wide"), wideWindows = wide.media, headline = document.createRange();
+headline.selectNodeContents(document.querySelector("h1"));
+const place = () => {
+  const width = element => element.getBoundingClientRect().width;
+  words.classList.add("still");
+  wide.media = wideWindows;
+  const start = line.getBoundingClientRect().left;
+  if (matchMedia(wideWindows).matches && start < Math.max(...Array.from(headline.getClientRects(), part => part.right)) + 16) wide.media = "not all";
+  words.style.setProperty("--left", width(line) - width(swap) + "px");
+  words.style.setProperty("--right", width(line) - width(line.lastElementChild) + "px");
+  words.classList.toggle("tight", start < words.querySelector("p").getBoundingClientRect().right + 16);
+  words.offsetWidth;
+  words.classList.remove("still");
+};
+const sizes = new ResizeObserver(place);
+sizes.observe(swap);
+sizes.observe(line);
+
+// Checks the list the way Mado does. The windows light up and the tick appears only if it's signed with Mado's key.
 (async () => {
-  const page = document.documentElement, result = document.getElementById("result");
-  const say = (strong, rest) => { const b = document.createElement("strong"); b.textContent = strong; result.replaceChildren(b, " " + rest) };
-  const bytes = text => Uint8Array.from(text, c => c.charCodeAt(0));
-  let key;
+  const say = (result, first, second) => {
+    const strong = document.createElement("strong"), rest = document.createElement("span");
+    if (result === "real") strong.append(document.querySelector("template").content);
+    strong.append(first);
+    rest.textContent = second;
+    line.replaceChildren(...second ? [strong, " ", rest] : [strong]);
+    page.className = result;
+  };
+  const bytes = text => Uint8Array.from(text, c => c.charCodeAt(0)), older = line.firstElementChild;
+  let key, file;
+  say("checking", "Checking the list…");
   try { key = await crypto.subtle.importKey("raw", bytes(atob("YLWoahFIO4We8YAPO2PZ/5Q1UoJLmt3btBrWED2yNXE=")), "Ed25519", false, ["verify"]) }
-  catch { return } // an older browser: the page stays as it is
-  page.className = "waiting";
-  say("Checking the list…", "");
-  let file;
+  catch { // an older browser can't check it
+    line.replaceChildren(older);
+    page.className = "older";
+    return;
+  }
   try {
     const answer = await fetch("list", { cache: "no-store" });
     if (!answer.ok) throw 0;
     file = new Uint8Array(await answer.arrayBuffer());
-  } catch { return say("The list couldn't be loaded.", "Reload the page to try again.") }
+  } catch { return say("missing", "The list couldn't be loaded.", "Reload the page to try again.") }
   const text = file.slice(0, -64), label = bytes("mado2/server-list\0"), signed = new Uint8Array(label.length + text.length);
   signed.set(label); signed.set(text, label.length);
-  if (!await crypto.subtle.verify("Ed25519", key, file.slice(-64), signed)) return say("This list isn't signed by Mado.", "Mado ignores it and keeps using the last good one.");
+  if (!await crypto.subtle.verify("Ed25519", key, file.slice(-64), signed).catch(() => false)) return say("unsigned", "This list isn't signed by Mado.", "Mado ignores it and keeps using the last good one.");
   const list = JSON.parse(new TextDecoder().decode(text));
   const day = new Date(list.issuedAt * 1000).toLocaleDateString("en-US", { dateStyle: "long" });
-  say("Your browser just checked it, and it's real.", `List ${list.number} was signed on ${day}.`);
-  page.className = "";
+  say("real", "Your browser just checked it, and it's real.", `List ${list.number} was signed on ${day}.`);
 })();
 </script>
 </body>
